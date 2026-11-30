@@ -26,7 +26,14 @@ PODCASTS_DE_PRUEBA = [
 # ✍️ C2 · La conexión con MariaDB (UD6, apartado 5.2): host, base, usuario y contraseña, del entorno (radio.env).
 #         Cada fila, un diccionario. Nada escrito a mano.
 def conectar():
-    raise RuntimeError("Sin hacer: conectar() (C2)")
+    return pymysql.connect(
+        host=os.environ["DB_HOST"],
+        database=os.environ["DB_NAME"],
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASS"],
+        charset="utf8mb4",
+        cursorclass=pymysql.cursors.DictCursor,
+    )
 
 
 # ✍️ C3 · Los podcasts de la tabla podcasts, del más nuevo al más viejo, con id, titulo, programa y minutos.
@@ -68,8 +75,15 @@ def podcasts():
 def un_podcast(id):
     for p in leer_podcasts():
         if p["id"] == id:
-            return jsonify(p)
+            return jsonify(variable, 2)
     return jsonify({"error": "No existe ese podcast"}), 404
+
+@app.route("api/podcasts/<int:id>/Entrevista a la cofradia de pescadores")
+def variable_podcast(id):
+    for p in leer_podcasts():
+        if p["id"] == 2:
+            return jsonify(Entrevista a la cofradia de pescadores;2)
+    return jsonify ({"error" : "No existe ese podcast"}), 404
 
 @app.route("/api/entrar", methods=["POST"])
 def entrar():
